@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VentureCanvas – PMF & Feature Scoping Suite</title>
+  <meta name="description" content="Enterprise-grade Product-Market Fit & Feature Scoping Canvas for startup founders. Map user stories, simulate competitive landscapes, and forecast financial runway." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="brand-name">VentureCanvas</span>
+      <span class="brand-badge">PMF Suite</span>
+    </div>
+    <nav class="topbar-tabs" id="topbar-tabs">
+      <button class="tab-btn active" data-tab="canvas" id="tab-canvas">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+        Canvas
+      </button>
+      <button class="tab-btn" data-tab="backlog" id="tab-backlog">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 12h6M9 16h4M7 8h10M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="2"/></svg>
+        Backlog
+      </button>
+      <button class="tab-btn" data-tab="competitive" id="tab-competitive">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 3h18M3 9h18M3 15h18M3 21h18M9 3v18M15 3v18" stroke="currentColor" stroke-width="2"/></svg>
+        Competitive Matrix
+      </button>
+      <button class="tab-btn" data-tab="runway" id="tab-runway">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 17l4-8 4 6 3-4 4 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Runway Calculator
+      </button>
+    </nav>
+    <div class="topbar-actions">
+      <div class="ai-status" id="ai-status">
+        <div class="ai-pulse"></div>
+        <span>AI Ready</span>
+      </div>
+      <button class="btn-export" id="btn-export" onclick="exportCanvas()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Export
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="app-main" id="app-main">
+
+    <!-- ===================== TAB: CANVAS ===================== -->
+    <section class="tab-panel active" id="panel-canvas">
+      <div class="dual-panel">
+
+        <!-- LEFT: Input Panel -->
+        <aside class="panel panel-left" id="panel-left">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span class="panel-title-icon">✦</span>
+              Product Input
+            </h2>
+            <p class="panel-subtitle">Define your venture hypothesis</p>
+          </div>
+
+          <div class="panel-body">
+            <!-- Product Concept -->
+            <div class="form-group" id="fg-concept">
+              <label class="form-label" for="product-concept">
+                <span class="label-icon">🚀</span>
+                Product Concept
+                <span class="label-badge required">Required</span>
+              </label>
+              <textarea
+                id="product-concept"
+                class="form-textarea"
+                rows="4"
+                placeholder="Describe your product in 2-3 sentences. What problem does it solve? E.g. 'An AI-powered scheduling tool that eliminates back-and-forth emails for B2B teams by learning their calendar preferences.'"
+              ></textarea>
+              <div class="char-count"><span id="cc-concept">0</span> / 500</div>
+            </div>
+
+            <!-- Target Audience -->
+            <div class="form-group" id="fg-audience">
+              <label class="form-label" for="target-audience">
+                <span class="label-icon">🎯</span>
+                Target Audience
+                <span class="label-badge required">Required</span>
+              </label>
+              <textarea
+                id="target-audience"
+                class="form-textarea"
+                rows="3"
+                placeholder="Define your ICP (Ideal Customer Profile). E.g. 'SaaS founders with 5-50 employees, Series A stage, using Slack & Google Workspace, pain point: operational efficiency.'"
+              ></textarea>
+              <div class="char-count"><span id="cc-audience">0</span> / 300</div>
+            </div>
+
+            <!-- Core Features -->
+            <div class="form-group" id="fg-features">
+              <label class="form-label">
+                <span class="label-icon">⚙️</span>
+                Core Features
+                <span class="label-badge required">Required</span>
+              </label>
+              <div class="feature-input-row">
+                <input
+                  type="text"
+                  id="feature-input"
+                  class="form-input"
+                  placeholder="Add a feature (e.g. Smart Scheduling Engine)"
+                  onkeydown="handleFeatureKey(event)"
+                  maxlength="80"
+                />
+                <button class="btn-add-feature" onclick="addFeature()" id="btn-add-feat">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <div class="feature-tags" id="feature-tags"></div>
+            </div>
+
+            <!-- Stage & Funding -->
+            <div class="form-row">
+              <div class="form-group half">
+                <label class="form-label" for="stage-select">
+                  <span class="label-icon">📍</span>
+                  Stage
+                </label>
+                <select id="stage-select" class="form-select">
+                  <option value="idea">Idea / Pre-Seed</option>
+                  <option value="mvp">MVP / Seed</option>
+                  <option value="pmf">Finding PMF</option>
+                  <option value="growth">Early Growth / A</option>
+                  <option value="scale">Scale / B+</option>
+                </select>
+              </div>
+              <div class="form-group half">
+                <label class="form-label" for="industry-select">
+                  <span class="label-icon">🏭</span>
+                  Industry
+                </label>
+                <select id="industry-select" class="form-select">
+                  <option value="saas">SaaS / B2B Tech</option>
+                  <option value="fintech">FinTech</option>
+                  <option value="healthtech">HealthTech</option>
+                  <option value="edtech">EdTech</option>
+                  <option value="marketplace">Marketplace</option>
+                  <option value="consumer">Consumer App</option>
+                  <option value="deeptech">DeepTech / AI</option>
+                  <option value="ecommerce">eCommerce</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- PMF Hypothesis -->
+            <div class="form-group">
+              <label class="form-label" for="pmf-hypothesis">
+                <span class="label-icon">💡</span>
+                PMF Hypothesis
+              </label>
+              <textarea
+                id="pmf-hypothesis"
+                class="form-textarea"
+                rows="2"
+                placeholder="What is your riskiest assumption? E.g. 'Users will pay $50/mo if we reduce their scheduling time by 80%.'"
+              ></textarea>
+            </div>
+
+            <!-- Generate Button -->
+            <button class="btn-generate" id="btn-generate" onclick="generateAll()">
+              <div class="btn-generate-inner">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2zm0 0v4m0 14v-4m8-6h-4M8 12H4m11.314-5.314l-2.828 2.828M9.515 14.485l-2.829 2.829M16.97 16.97l-2.829-2.829M9.515 9.514L6.686 6.686" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span id="btn-generate-text">Generate AI Analysis</span>
+              </div>
+              <div class="btn-shine"></div>
+            </button>
+
+            <!-- PMF Score Card -->
+            <div class="pmf-scorecard hidden" id="pmf-scorecard">
+              <div class="scorecard-header">
+                <span class="scorecard-label">PMF Signal Score</span>
+                <span class="scorecard-score" id="pmf-score-val">0</span>
+              </div>
+              <div class="score-bar-track">
+                <div class="score-bar-fill" id="pmf-score-bar"></div>
+              </div>
+              <div class="scorecard-breakdown" id="scorecard-breakdown"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT: AI Output Panel -->
+        <div class="panel panel-right" id="panel-right">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span class="panel-title-icon">✧</span>
+              AI Canvas Analysis
+            </h2>
+            <p class="panel-subtitle">Real-time strategic mapping</p>
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="canvas-empty-state">
+            <div class="empty-state-graphic">
+              <div class="orbit-ring ring-1"></div>
+              <div class="orbit-ring ring-2"></div>
+              <div class="orbit-ring ring-3"></div>
+              <div class="orbit-core">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2zm0 0v4m0 14v-4m8-6h-4M8 12H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <h3>Ready to Analyze</h3>
+            <p>Fill in your product details and click <strong>Generate AI Analysis</strong> to receive your strategic canvas, user story backlog, competitive matrix, and runway projections.</p>
+          </div>
+
+          <!-- Canvas Output -->
+          <div class="canvas-output hidden" id="canvas-output">
+            <!-- Value Proposition Block -->
+            <div class="output-card" id="vp-card">
+              <div class="output-card-header">
+                <div class="card-icon vp">🎯</div>
+                <div>
+                  <div class="card-title">Value Proposition Map</div>
+                  <div class="card-sub">AI-identified pain-gain-job mapping</div>
+                </div>
+                <div class="card-status"></div>
+              </div>
+              <div class="vp-grid" id="vp-grid"></div>
+            </div>
+
+            <!-- Jobs to be Done -->
+            <div class="output-card" id="jtbd-card">
+              <div class="output-card-header">
+                <div class="card-icon jtbd">⚡</div>
+                <div>
+                  <div class="card-title">Jobs-To-Be-Done Framework</div>
+                  <div class="card-sub">Functional, emotional & social jobs</div>
+                </div>
+              </div>
+              <div class="jtbd-list" id="jtbd-list"></div>
+            </div>
+
+            <!-- Risk Radar -->
+            <div class="output-card" id="risk-card">
+              <div class="output-card-header">
+                <div class="card-icon risk">⚠️</div>
+                <div>
+                  <div class="card-title">Risk Radar</div>
+                  <div class="card-sub">Identified assumption risks by severity</div>
+                </div>
+              </div>
+              <div class="risk-list" id="risk-list"></div>
+            </div>
+
+            <!-- GTM Strategy -->
+            <div class="output-card" id="gtm-card">
+              <div class="output-card-header">
+                <div class="card-icon gtm">🚀</div>
+                <div>
+                  <div class="card-title">Go-To-Market Strategy</div>
+                  <div class="card-sub">Channel prioritization & acquisition model</div>
+                </div>
+              </div>
+              <div class="gtm-channels" id="gtm-channels"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB: BACKLOG ===================== -->
+    <section class="tab-panel" id="panel-backlog">
+      <div class="backlog-page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">User Story Backlog</h1>
+            <p class="page-desc">AI-generated agile backlog — prioritized by business impact & user value</p>
+          </div>
+          <div class="backlog-controls">
+            <div class="filter-group">
+              <button class="filter-pill active" data-filter="all" onclick="filterBacklog('all', this)">All</button>
+              <button class="filter-pill" data-filter="must" onclick="filterBacklog('must', this)">Must Have</button>
+              <button class="filter-pill" data-filter="should" onclick="filterBacklog('should', this)">Should Have</button>
+              <button class="filter-pill" data-filter="could" onclick="filterBacklog('could', this)">Could Have</button>
+            </div>
+            <button class="btn-secondary" onclick="switchTab('canvas')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Back to Canvas
+            </button>
+          </div>
+        </div>
+
+        <div class="backlog-empty" id="backlog-empty">
+          <div class="empty-icon">📋</div>
+          <h3>No Backlog Generated Yet</h3>
+          <p>Go to the Canvas tab, fill in your product details, and click Generate AI Analysis.</p>
+          <button class="btn-primary" onclick="switchTab('canvas')">Start Building</button>
+        </div>
+
+        <div class="backlog-board hidden" id="backlog-board">
+          <div class="sprint-header">
+            <div class="sprint-meta">
+              <span class="sprint-label">Sprint 1 — MVP Release</span>
+              <span class="sprint-pts" id="sprint-pts">0 Story Points</span>
+            </div>
+            <div class="sprint-progress">
+              <div class="sprint-progress-bar" id="sprint-progress-bar"></div>
+            </div>
+          </div>
+          <div class="backlog-table-wrapper">
+            <table class="backlog-table" id="backlog-table">
+              <thead>
+                <tr>
+                  <th>Story ID</th>
+                  <th>Epic</th>
+                  <th>User Story</th>
+                  <th>Priority</th>
+                  <th>MoSCoW</th>
+                  <th>Effort</th>
+                  <th>Impact</th>
+                  <th>Points</th>
+                  <th>Sprint</th>
+                </tr>
+              </thead>
+              <tbody id="backlog-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB: COMPETITIVE MATRIX ===================== -->
+    <section class="tab-panel" id="panel-competitive">
+      <div class="comp-page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Competitive Landscape Matrix</h1>
+            <p class="page-desc">AI-simulated positioning across key market dimensions</p>
+          </div>
+          <div class="comp-actions">
+            <button class="btn-secondary" onclick="switchTab('canvas')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Back to Canvas
+            </button>
+          </div>
+        </div>
+
+        <div class="comp-empty" id="comp-empty">
+          <div class="empty-icon">⚔️</div>
+          <h3>Competitive Matrix Not Generated</h3>
+          <p>Generate your AI analysis first to populate the competitive landscape.</p>
+          <button class="btn-primary" onclick="switchTab('canvas')">Generate Analysis</button>
+        </div>
+
+        <div class="comp-content hidden" id="comp-content">
+          <!-- Positioning Chart -->
+          <div class="comp-chart-card">
+            <div class="comp-chart-header">
+              <h3>Market Positioning Map</h3>
+              <p>X-axis: Price Point | Y-axis: Feature Richness</p>
+            </div>
+            <div class="positioning-canvas-wrap">
+              <canvas id="positioning-chart" width="700" height="420"></canvas>
+            </div>
+          </div>
+
+          <!-- Feature Matrix Table -->
+          <div class="comp-table-card">
+            <div class="comp-chart-header">
+              <h3>Feature Comparison Matrix</h3>
+              <p>Head-to-head comparison across competitors</p>
+            </div>
+            <div class="comp-table-wrapper">
+              <table class="comp-table" id="comp-table">
+                <thead id="comp-thead"></thead>
+                <tbody id="comp-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Insights Cards -->
+          <div class="comp-insights" id="comp-insights"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB: RUNWAY CALCULATOR ===================== -->
+    <section class="tab-panel" id="panel-runway">
+      <div class="runway-page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Financial Runway Calculator</h1>
+            <p class="page-desc">Model your burn rate, growth trajectory, and funding milestones</p>
+          </div>
+        </div>
+
+        <div class="runway-layout">
+          <!-- Controls Column -->
+          <div class="runway-controls">
+            <div class="runway-card">
+              <div class="runway-card-title">💰 Funding & Cash</div>
+              <div class="form-group">
+                <label class="form-label-sm" for="initial-funding">Initial Funding ($)</label>
+                <input type="number" id="initial-funding" class="form-input-sm" value="500000" min="0" oninput="recalcRunway()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label-sm" for="monthly-revenue">Monthly Revenue ($)</label>
+                <input type="number" id="monthly-revenue" class="form-input-sm" value="5000" min="0" oninput="recalcRunway()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label-sm" for="revenue-growth">Revenue Growth Rate (%/mo)</label>
+                <input type="number" id="revenue-growth" class="form-input-sm" value="15" min="0" max="200" oninput="recalcRunway()" />
+              </div>
+            </div>
+
+            <div class="runway-card">
+              <div class="runway-card-title">🔥 Monthly Burn</div>
+              <div class="form-group">
+                <label class="form-label-sm" for="burn-salaries">Salaries & Team ($)</label>
+                <input type="number" id="burn-salaries" class="form-input-sm" value="45000" min="0" oninput="recalcRunway()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label-sm" for="burn-infra">Infrastructure & Tools ($)</label>
+                <input type="number" id="burn-infra" class="form-input-sm" value="3000" min="0" oninput="recalcRunway()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label-sm" for="burn-marketing">Marketing & Sales ($)</label>
+                <input type="number" id="burn-marketing" class="form-input-sm" value="8000" min="0" oninput="recalcRunway()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label-sm" for="burn-other">Other Expenses ($)</label>
+                <input type="number" id="burn-other" class="form-input-sm" value="4000" min="0" oninput="recalcRunway()" />
+              </div>
+            </div>
+
+            <div class="runway-card">
+              <div class="runway-card-title">🎯 Growth Targets</div>
+              <div class="form-group">
+                <label class="form-label-sm" for="target-customers">Target Paying Customers</label>
+                <input type="number" id="target-customers" class="form-input-sm" value="100" min="1" oninput="recalcRunway()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label-sm" for="arpu">Avg Revenue Per User ($/mo)</label>
+                <input type="number" id="arpu" class="form-input-sm" value="99" min="1" oninput="recalcRunway()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label-sm" for="churn-rate">Monthly Churn Rate (%)</label>
+                <input type="number" id="churn-rate" class="form-input-sm" value="3" min="0" max="100" oninput="recalcRunway()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label-sm" for="cac">Customer Acquisition Cost ($)</label>
+                <input type="number" id="cac" class="form-input-sm" value="250" min="0" oninput="recalcRunway()" />
+              </div>
+            </div>
+
+            <!-- KPI Summary -->
+            <div class="runway-kpis" id="runway-kpis">
+              <div class="kpi-box" id="kpi-runway">
+                <div class="kpi-value" id="kpi-runway-val">--</div>
+                <div class="kpi-label">Months Runway</div>
+              </div>
+              <div class="kpi-box" id="kpi-breakeven">
+                <div class="kpi-value" id="kpi-breakeven-val">--</div>
+                <div class="kpi-label">Break-even Month</div>
+              </div>
+              <div class="kpi-box" id="kpi-ltv">
+                <div class="kpi-value" id="kpi-ltv-val">--</div>
+                <div class="kpi-label">LTV</div>
+              </div>
+              <div class="kpi-box" id="kpi-ltvCAC">
+                <div class="kpi-value" id="kpi-ltvCAC-val">--</div>
+                <div class="kpi-label">LTV:CAC</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart Column -->
+          <div class="runway-chart-area">
+            <div class="runway-chart-card">
+              <div class="runway-chart-header">
+                <h3>Cash & Revenue Projection (24 months)</h3>
+                <div class="chart-legend">
+                  <span class="legend-dot cash"></span><span>Cash Balance</span>
+                  <span class="legend-dot revenue"></span><span>Monthly Revenue</span>
+                  <span class="legend-dot burn"></span><span>Monthly Burn</span>
+                </div>
+              </div>
+              <canvas id="runway-chart" width="750" height="380"></canvas>
+            </div>
+
+            <!-- Milestones -->
+            <div class="milestones-card" id="milestones-card">
+              <div class="runway-card-title">🏁 Key Milestones</div>
+              <div class="milestones-timeline" id="milestones-timeline"></div>
+            </div>
+
+            <!-- Scenarios -->
+            <div class="scenarios-card">
+              <div class="runway-card-title">📊 Scenario Analysis</div>
+              <div class="scenario-grid" id="scenario-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <div class="toast-icon" id="toast-icon">✓</div>
+    <div class="toast-msg" id="toast-msg">Analysis complete!</div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay hidden" id="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-core">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2zm0 0v4m0 14v-4m8-6h-4M8 12H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="loading-text" id="loading-text">Initializing AI Engine...</div>
+      <div class="loading-steps" id="loading-steps"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
